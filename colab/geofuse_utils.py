@@ -17,11 +17,11 @@ works. IDs are normalized to the unemployment data's 'geoId/XXXXX' format.
 Usage (local):
     from geofuse_utils import load_unemployment, label_period, evaluate
 
-Usage (Google Colab, if this file lives in a Drive folder):
+Usage (Google Colab, after uploading the colab/ folder to Drive):
     from google.colab import drive
     drive.mount('/content/drive')
     import sys
-    sys.path.append('/content/drive/MyDrive/<your-folder>')  # folder containing this file
+    sys.path.append('/content/drive/MyDrive/geofuse')  # the uploaded colab/ folder
     from geofuse_utils import load_unemployment, label_period, evaluate
 """
 
@@ -299,7 +299,7 @@ def _iter_coords(geometry):
 
 
 def load_county_centroids(geojson_path):
-    """County bounding-box centers (lon, lat) from data/county.geojson."""
+    """County bounding-box centers (lon, lat) from county.geojson."""
     with open(geojson_path, encoding='utf-8') as f:
         features = json.load(f)['features']
     rows = []

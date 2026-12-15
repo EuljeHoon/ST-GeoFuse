@@ -291,7 +291,7 @@ def lgbm_static_embedding(feats, emb, train_idx, test_idx, seed=0,
                           params=None, max_train_rows=300_000):
     """Predict y from [county embedding, base forecast] with LightGBM.
 
-    Mirrors the error-correction model in pdfm_timesfm_forecasting_final.ipynb
+    Mirrors the error-correction model in reference/pdfm_timesfm_forecasting_final.ipynb
     (same hyperparameters, written with LightGBM's own parameter names),
     trained on all (county, month) pairs in `train_idx`, subsampled to at
     most `max_train_rows` rows to bound memory for wide embeddings.

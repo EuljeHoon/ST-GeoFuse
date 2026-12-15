@@ -1,137 +1,40 @@
-# ✨ Population Dynamics Foundations (PD-Foundations) Embeddings
+# ST-GeoFuse
 
-PD-Foundations embeddings are **condensed vector representations** designed to encapsulate the complex, multidimensional interactions among human behaviors, environmental factors, and local contexts at specific locations.
+County-level monthly unemployment forecasting in the U.S. that adds spatial information to a TimesFM base forecast. Each county gets an embedding, the embedding defines a kNN graph of similar counties, and the model corrects the base forecast using the county's own recent errors and its neighbors' states. ST-GeoFuse recomputes the neighbor weights every month; the baselines keep them fixed or ignore neighbors.
 
-These embeddings capture patterns in aggregated data such as **search trends, busyness trends, and environmental conditions** (maps, air quality, temperature), providing a rich, location-specific snapshot of how populations engage with their surroundings. Aggregated over space and time, these embeddings ensure **privacy** while enabling nuanced spatial analysis and prediction for applications ranging from public health to socioeconomic modeling.
-
------
-
-## 📝 Overview
-
-PD-Foundations embeddings are generated using a **Graph Neural Network (GNN) model**, trained on a rich set of features:
-
-  * **Aggregated Search Trends:** Regional interests and concerns reflected in search data.
-  * **Aggregated Maps Data:** Geospatial and contextual data about locations.
-  * **Aggregated Busyness:** Activity levels in specific areas, indicating density and frequency of human presence.
-  * **Aggregated Weather and Air Quality:** Climate-related metrics, including temperature and air quality.
-
-These features are aggregated at specific **spatial resolutions** (i.e., postal code, county, etc.) to generate localized, context-aware embeddings that preserve privacy. Embeddings are available for **17+ countries**, with more countries coming soon.
-
------
-
-## 📄 Paper
-
-For more information on PD-Foundations embeddings, please see our [paper on arXiv](https://arxiv.org/abs/2411.07207), the [Earth AI Tech Report](http://goo.gle/earthai-techreport), this [YouTube video](https://www.youtube.com/watch?v=ZxmB8Z5i1Ls), and [ai.google/earth-ai](https://ai.google/earth-ai)
-
------
-
-## 🎯 Applications
-
-PD-Foundations embeddings can be applied to a wide range of geospatial prediction tasks, similar to census and socioeconomic statistics. Example use cases include:
-
-  * **Population Health Outcomes:** Predicting health statistics like disease prevalence or population health risks.
-  * **Socioeconomic Factors:** Modeling economic indicators and living conditions.
-  * **Retail:** Identifying promising locations for new stores, market expansion, and demand forecasting.
-  * **Marketing and Sales:** Characterizing high-performance regions and identifying similar areas to optimize marketing and sales efforts.
-
-By incorporating spatial relationships and diverse feature types, these embeddings serve as a powerful tool for geospatial predictions.
-
------
-
-## 🔓 Getting Access to the Embeddings
-
-Embeddings for **17+ countries** (at varying spatial resolutions) are available for **research use** (subject to approval) at no cost and will be made available for **commercial and public sector use** via a paid Early Access Program.
-
-Approved users can access the embeddings dataset via a **BigQuery Listing**. Use [this form](https://forms.gle/ysdp5uUoPrMrhjZQA) to apply for research access or to join the Early Access Program waitlist.
-
-> **Note:** Access to PD-Foundations embeddings is subject to Google’s [Terms of Service](https://policies.google.com/terms).
-
------
-
-## 🛠️ Using the Embeddings
-
-### Prepare Ground Truth Data
-
-To use PD-Foundations embeddings, prepare ground truth data (e.g., target variable for prediction tasks like asthma prevalence) at the **postal code or county level**.
-
-### Option 1: Incorporate Embeddings into an Existing Model
-
-  * **Prepare Existing Model-Based Ground Truth:** Use the embeddings as **geospatial covariates** to enhance an existing model.
-  * **Train an Adapter Model:** Improve an existing model by integrating the embeddings.
-
-### Option 2: Tune for Specific Use Cases
-
-  * **Choose a Prediction Model:** Any model, such as GBDT, MLP, or linear, can be used for predictions.
-  * **Use Embeddings for Prediction:** Use PD-Foundations embeddings as input features, alongside other contextual data, to improve prediction accuracy.
-
------
-
-## 📚 Demos / Notebooks
-
-Explore our demo notebooks to understand various use cases of PD-Foundations embeddings. The code provided is available under the **Apache 2.0 license**.
-
-| Notebook | Description |
-| :--- | :--- |
-| **[Nowcasting Colab](https://colab.sandbox.google.com/github/google-research/population-dynamics/blob/master/notebooks/pdfm_nowcasting.ipynb)** | Uses past and partial present-day data for a county-level target variable to predict outcomes for remaining counties. |
-| **[Superresolution and Imputation Colab](https://colab.sandbox.google.com/github/google-research/population-dynamics/blob/master/notebooks/pdfm_superresolution_and_imputation.ipynb)** | Helps train a model at the county level on a target variable to predict at the zip code level. Also demonstrates imputation (training on 20% of zip codes and predicting for the remaining 80%). |
-| **[Forecasting with TimesFM Colab](https://colab.sandbox.google.com/github/google-research/population-dynamics/blob/master/notebooks/pdfm_timesfm_forecasting_final.ipynb)** | An experimental use case incorporating **TimesFM** (a Univariate Forecasting Model) to perform spatiotemporal forecasting, where embeddings adjust for forecast errors and improve accuracy. |
-| **[Nighttime Lights Prediction with Earth Engine Colab](https://colab.sandbox.google.com/github/google-research/population-dynamics/blob/master/notebooks/pdfm_earth_engine.ipynb)** | Illustrates how Earth Engine data, such as nighttime lights, can also be predicted from the embeddings, enhancing geospatial understanding for environmental and socioeconomic forecasting. |
-| **[Prediction using Global Embeddings ](https://colab.sandbox.google.com/github/google-research/population-dynamics/blob/master/notebooks/pdfm_global_embeddings_example.ipynb)** | Illustrates the usage of global embeddings by setting up a multi-country model to predict for a new country. |
-
------
-
-## 📊 Benchmarks
-
-The following benchmark files contain ground truth data used to evaluate PD-Foundations embeddings. They can be used alongside the embeddings to reproduce our results and assess performance.
-
-### Interpolation, Superresolution, and Extrapolation
-
-  * **`conus27` file:** A versatile dataset supporting tasks involving interpolation (filling gaps), superresolution (predicting at finer spatial scales), and extrapolation (projecting data over large missing regions). This file includes detailed columns for location information (place, county, state, latitude, longitude) and key population health indicators, along with geographic features such as tree cover, elevation, and nighttime lights.
-
-### Forecasting
-
-The model's capabilities in temporal forecasting are illustrated with two datasets:
-
-  * **`county_unemployment.csv`:** Contains county-level unemployment data over a monthly timespan from 1990 to 2024, enabling users to track employment trends over time.
-  * **`zcta_poverty.csv`:** Offers annual poverty estimates at the ZIP Code Tabulation Area (ZCTA) level from 2011 to 2022, providing insight into socioeconomic changes at finer spatial scales.
-
-### Data Sources
-
-All ground truth data included in the benchmarks are gathered from publicly available sources, through the **Data Commons** and **Google Earth Engine APIs**.
-
-**Data Commons sources**
-
-  * Health variables: [CDC PLACES 2022](https://data.cdc.gov/500-Cities-Places/PLACES-ZCTA-Data-GIS-Friendly-Format-2022-release/c76y-7pzg/about_data)
-  * Unemployment: [bls.gov](http://bls.gov)
-  * Poverty: [census.gov](https://www.census.gov/programs-surveys/acs/data/data-via-ftp.html)
-
-**Google Earth Engine sources**
-
-  * ZCTA and County boundaries: [TIGER/2010/ZCTA5](https://developers.google.com/earth-engine/datasets/catalog/TIGER_2010_ZCTA5#terms-of-use), [TIGER/2016/Counties](https://developers.google.com/earth-engine/datasets/catalog/TIGER_2016_Counties)
-  * Tree cover: [ESA/WorldCover/v100](https://developers.google.com/earth-engine/datasets/catalog/ESA_WorldCover_v100)
-  * Night lights: [NOAA/VIIRS/DNB/ANNUAL\_V22](https://developers.google.com/earth-engine/datasets/catalog/NOAA_VIIRS_DNB_ANNUAL_V22)
-  * Elevation: [USGS/SRTMGL1_003](https://developers.google.com/earth-engine/datasets/catalog/USGS_SRTMGL1_003)
-
-**[2020 ZCTA to County relationship file](https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt)
-
------
-
-## 🖋️ Citation
-
-Please cite Population Dynamics Foundations as follows:
+## Repository layout
 
 ```
-@article{agarwal2024pdfm,
-  title={General Geospatial Inference with a Population Dynamics Foundation Model},
-  author={Mohit Agarwal, Mimi Sun, Chaitanya Kamath, Arbaaz Muslim, Prithul Sarker, Joydeep Paul, Hector Yee, Marcin Sieniek, Kim Jablonski, Yael Mayer, David Fork, Sheila de Guia, Jamie McPike, Adam Boulanger, Tomer Shekel, David Schottlander, Yao Xiao, Manjit Chakravarthy Manukonda, Yun Liu, Neslihan Bulut, Sami Abu-el-haija, Arno Eigenwillig, Parth Kothari, Bryan Perozzi, Monica Bharel, Von Nguyen, Luke Barrington, Niv Efron, Yossi Matias, Greg Corrado, Krish Eswaran, Shruthi Prabhakara, Shravya Shetty, Gautam Prasad},
-  journal={arXiv preprint arXiv:2411.07207},
-  year={2024}
-}
+colab/                                   Everything needed to run the experiments
+  geofuse_01_data_and_eval.ipynb         Data loading, stable/shock periods, metrics, persistence baseline
+  geofuse_02_pipeline.ipynb              Full experiment: embeddings, graph, TimesFM, all models, results
+  geofuse_03_alphaearth_embeddings.ipynb AlphaEarth county embeddings (Earth Engine) and year-to-year stability
+  geofuse_utils.py                       Data, metrics, folds, embeddings, kNN graphs
+  geofuse_model.py                       Models, training, evaluation
+  geofuse_timesfm.py                     TimesFM and persistence base forecasts
+  county_unemployment.csv                Monthly unemployment rate, 3,081 CONUS counties, 1990-01 to 2024-04
+  county.geojson                         County boundaries (geographic-neighbor comparison)
+figures/                                 Evaluation-plan figure and the script that draws it
+reference/                               Original Google PDFM TimesFM notebook the baselines follow
 ```
 
------
+## Running on Google Colab
 
-## 📧 Contact
+1. Upload the whole `colab/` folder to Google Drive, for example as `MyDrive/geofuse`.
+2. Open a notebook from that folder in Colab. If you used a different folder name, change `PROJECT_DIR` in the first code cell.
+3. For `geofuse_02_pipeline.ipynb`, start with `BASE_FORECASTER = 'persistence'` and `EMBEDDING_PATH = None` to check that everything runs, then switch to `'timesfm'` on a GPU runtime.
 
-For questions, please email **pdfm-embeddings@google.com**.
+`geofuse_03_alphaearth_embeddings.ipynb` also needs an Earth Engine account and a Cloud project with the Earth Engine API enabled. Its exports go to the Drive folder `geofuse_alphaearth`.
 
+## Running locally
+
+Run the notebooks from inside `colab/`. They read and write files relative to that folder: AlphaEarth CSVs go in `colab/alphaearth/`, and caches and results in `colab/cache/`.
+
+## Data sources
+
+- `county_unemployment.csv` and `county.geojson` come from Google's [population-dynamics](https://github.com/google-research/population-dynamics) repository. The unemployment data originates from the [U.S. Bureau of Labor Statistics](https://www.bls.gov/) via Data Commons.
+- AlphaEarth embeddings: [Google Satellite Embedding V1](https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_SATELLITE_EMBEDDING_V1_ANNUAL) on Earth Engine.
+
+## Acknowledgements and license
+
+This repository started as a fork of [google-research/population-dynamics](https://github.com/google-research/population-dynamics) (Population Dynamics Foundation Model, [arXiv:2411.07207](https://arxiv.org/abs/2411.07207)). It is distributed under the Apache License 2.0; see `LICENSE`.

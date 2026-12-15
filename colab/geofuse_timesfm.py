@@ -33,7 +33,7 @@ def persistence_forecasts(Y, start_idx, end_idx=None):
 
 def load_timesfm(max_context=1024, max_horizon=256):
     """Load TimesFM 2.5 (200M, PyTorch) with the settings used in the
-    repo's pdfm_timesfm_forecasting_final.ipynb."""
+    repo's reference/pdfm_timesfm_forecasting_final.ipynb."""
     import timesfm
     model = timesfm.TimesFM_2p5_200M_torch.from_pretrained(
         'google/timesfm-2.5-200m-pytorch')
